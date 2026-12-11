@@ -132,3 +132,26 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
     to { transform: scale(1) translateX(0); }
   }
 }
+
+@media (max-width: 600px) {
+  main:has(> .project-ticker) { display: flex; flex-direction: column; }
+  main > .project-ticker { order: -1; }
+  .project-ticker { position: relative; padding: 5px 50px 5px 0; border-top: 1px solid #d3eeee; }
+  .ticker-control { width: auto; margin: 0; padding: 0; position: absolute; right: 3px; top: 50%; transform: translateY(-50%); }
+  .ticker-pause { width: 44px; padding: 0; font-size: 0; }
+  .ticker-pause::after { content: 'Ⅱ'; font-size: 18px; }
+  .is-paused .ticker-pause::after { content: '▶'; font-size: 14px; }
+  .ticker-track ul { gap: 20px; padding: 0 20px 0 0; }
+  .ticker-track li { gap: 9px; font-size: 15px; }
+  .ticker-track img { width: 62px; height: 44px; }
+  .project-ticker:not(.is-moving) { padding-right: 0; }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .project-ticker.is-moving .ticker-track { animation-duration: 13s; }
+  .gallery-slide:not([hidden]) .photo-trigger img { animation-duration: 5s; }
+  @keyframes mobile-photo-pan {
+    from { transform: scale(1.19) translateX(-3%); }
+    to { transform: scale(1.04) translateX(1%); }
+  }
+}
