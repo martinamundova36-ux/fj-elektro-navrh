@@ -50,3 +50,21 @@
   .motion-pending { opacity: 0; transform: translateY(14px); }
   .motion-pending:focus-within { opacity: 1; transform: none; }
 }
+
+.project-ticker { padding: 14px 0 22px; background: #e9f5f5; color: #0c3045; }
+.ticker-control { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.ticker-pause { padding: 8px 12px; min-height: 44px; border: 1px solid #477785; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ticker-window { overflow-x: auto; }
+.ticker-track { display: flex; width: max-content; }
+.ticker-track ul { display: flex; align-items: center; gap: clamp(24px, 5vw, 75px); list-style: none; margin: 0; padding: 0 clamp(24px, 5vw, 75px) 0 20px; }
+.ticker-track li { display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: clamp(16px, 2.2vw, 28px); }
+.ticker-track img { width: 96px; height: 64px; object-fit: cover; border-radius: 7px; }
+.ticker-track [aria-hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-ticker.is-moving .ticker-window { overflow: hidden; }
+  .project-ticker.is-moving .ticker-track { animation: project-ticker 24s linear infinite; }
+  .project-ticker.is-moving .ticker-track [aria-hidden] { display: flex; }
+  .project-ticker.is-paused .ticker-track { animation-play-state: paused; }
+  @keyframes project-ticker { to { transform: translateX(-50%); } }
+}
+.ticker-track ul { min-width: 100vw; justify-content: space-around; }

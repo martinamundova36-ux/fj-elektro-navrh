@@ -36,3 +36,18 @@ reducedMotion.addEventListener('change', () => setPlayback(!reducedMotion.matche
 
 controls.hidden = false;
 setPlayback(!reducedMotion.matches);
+
+const ticker = document.querySelector('.project-ticker');
+const tickerButton = ticker.querySelector('.ticker-pause');
+
+function syncTickerMotion() {
+  ticker.classList.toggle('is-moving', !reducedMotion.matches);
+  tickerButton.hidden = reducedMotion.matches;
+}
+
+tickerButton.addEventListener('click', () => {
+  const paused = ticker.classList.toggle('is-paused');
+  tickerButton.textContent = paused ? 'Spustiť pohyb' : 'Pozastaviť pohyb';
+});
+reducedMotion.addEventListener('change', syncTickerMotion);
+syncTickerMotion();
