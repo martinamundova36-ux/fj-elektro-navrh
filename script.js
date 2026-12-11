@@ -9,3 +9,31 @@ document.querySelector('[data-share]').addEventListener('click',async()=>{const 
 document.querySelector('[data-copy]').addEventListener('click',copy);
 const select=document.querySelector('#service');if(select){const service=new URLSearchParams(location.search).get('sluzba');if([...select.options].some(o=>o.value===service))select.value=service;}
 const demo=document.querySelector('#demo-send');if(demo)demo.addEventListener('click',()=>{document.querySelector('#demo-status').textContent='Ukážka dopytu: nič sa neodoslalo ani neuložilo.';});
+
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  const effects = document.querySelectorAll(
+    'main h1, main .sectionhead, main .section > h2, main article, main .servicecard, main .subphoto, main .photogrid figure, main .inquiry > *, main .about > div, main form'
+  );
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.replace('motion-pending', 'motion-enter');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.06 });
+
+  for (const element of effects) {
+    if (element.closest('.herocopy') || element.closest('.hero-gallery')) continue;
+    if (element.parentElement.closest('article, .sectionhead, .about > div')) continue;
+    element.classList.add('motion-pending');
+    observer.observe(element);
+  }
+
+  motionPreference.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    for (const element of effects) element.classList.remove('motion-pending', 'motion-enter');
+  });
+}

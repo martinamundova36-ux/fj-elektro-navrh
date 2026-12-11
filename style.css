@@ -41,3 +41,12 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enter {
+    animation: hero-text-enter .65s cubic-bezier(.2, .75, .3, 1) both;
+    animation-delay: var(--motion-delay, 0ms);
+  }
+  .motion-pending { opacity: 0; transform: translateY(14px); }
+  .motion-pending:focus-within { opacity: 1; transform: none; }
+}
