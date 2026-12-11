@@ -111,3 +111,24 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
   .photo-trigger img, .servicecard img { transition: transform .36s ease; }
   .photo-trigger:hover img, .servicecard:hover img { transform: scale(1.045); }
 }
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .herocopy h1 em {
+    display: inline-block;
+    animation: mobile-headline-accent 1.1s cubic-bezier(.2, .75, .3, 1) .18s both;
+  }
+  .gallery-slide:not([hidden]) .photo-trigger img {
+    animation: mobile-photo-pan 4.5s cubic-bezier(.2, .6, .35, 1) both;
+  }
+  .gallery-slide:not([hidden]) figcaption strong {
+    animation-duration: .85s;
+  }
+  @keyframes mobile-headline-accent {
+    from { opacity: .25; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes mobile-photo-pan {
+    from { transform: scale(1.08) translateX(-1.5%); }
+    to { transform: scale(1) translateX(0); }
+  }
+}
