@@ -18,3 +18,26 @@
   .gallery-slide:not([hidden]) { animation: gallery-fade .45s ease-out; }
   @keyframes gallery-fade { from { opacity: .48; } to { opacity: 1; } }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .herocopy > .eyebrow,
+  .herocopy > h1,
+  .herocopy > p,
+  .herocopy > .actions {
+    animation: hero-text-enter .65s cubic-bezier(.2, .75, .3, 1) both;
+  }
+  .herocopy > h1 { animation-delay: .08s; }
+  .herocopy > p { animation-delay: .18s; }
+  .herocopy > .actions { animation-delay: .26s; }
+
+  .gallery-slide:not([hidden]) .gallery-tag,
+  .gallery-slide:not([hidden]) figcaption strong {
+    animation: hero-text-enter .55s cubic-bezier(.2, .75, .3, 1) both;
+  }
+  .gallery-slide:not([hidden]) figcaption strong { animation-delay: .10s; }
+
+  @keyframes hero-text-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
