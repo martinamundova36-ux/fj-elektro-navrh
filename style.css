@@ -45,7 +45,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .motion-enter {
     animation: hero-text-enter .65s cubic-bezier(.2, .75, .3, 1) both;
-    animation-delay: var(--motion-delay, 0ms);
+    animation-delay: var(--motion-delay, 0ms); animation-fill-mode: backwards;
   }
   .motion-pending { opacity: 0; transform: translateY(14px); }
   .motion-pending:focus-within { opacity: 1; transform: none; }
@@ -68,3 +68,46 @@
   @keyframes project-ticker { to { transform: translateX(-50%); } }
 }
 .ticker-track ul { min-width: 100vw; justify-content: space-around; }
+
+html { scroll-padding-top: 85px; }
+header { position: sticky; top: 0; z-index: 20; }
+header.is-scrolled {
+  background: #f3fbfc;
+  box-shadow: 0 5px 18px rgba(7, 27, 45, .10);
+}
+.photo-trigger {
+  display: block; width: 100%; padding: 0; border: 0; background: transparent;
+  cursor: zoom-in; overflow: hidden; border-radius: inherit;
+}
+.photo-trigger:focus-visible { outline: 3px solid #21b7af; outline-offset: -4px; }
+.heroimg figcaption, .subphoto figcaption { pointer-events: none; }
+.photo-viewer {
+  box-sizing: border-box; width: min(94vw, 1040px); max-width: none; max-height: 94dvh;
+  border: 0; border-radius: 12px; background: #0c3045; color: white; padding: 12px;
+}
+.photo-viewer::backdrop { background: rgba(7, 27, 45, .88); }
+.viewer-body { position: relative; }
+.viewer-body img { display: block; width: 100%; height: auto; max-height: 74dvh; object-fit: contain; }
+.viewer-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; }
+.photo-viewer button {
+  min-width: 44px; min-height: 44px; border: 1px solid #85ece6; border-radius: 8px;
+  background: #102f43; color: white; font: inherit; font-size: 23px; cursor: pointer;
+}
+.photo-viewer button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.viewer-close { position: absolute; top: 6px; right: 6px; }
+body:has(.photo-viewer[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  header { transition: background-color .22s ease, box-shadow .22s ease; }
+  .btn, header nav a, .gallery-controls button, .ticker-pause {
+    transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:is(:hover, :focus-visible) { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .gallery-slide:not([hidden]) { animation: hero-text-enter .6s cubic-bezier(.2, .75, .3, 1) both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-trigger img, .servicecard img { transition: transform .36s ease; }
+  .photo-trigger:hover img, .servicecard:hover img { transform: scale(1.045); }
+}
