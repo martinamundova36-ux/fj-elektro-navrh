@@ -1,13 +1,11 @@
 'use strict';
 
 const presentations = [...document.querySelectorAll('video[data-video]')];
-const switchMotion = document.querySelector('.presentation-toggle');
 const motionSetting = matchMedia('(prefers-reduced-motion: reduce)');
 const visiblePresentations = new Set();
-let motionPaused = motionSetting.matches;
 
 function playPresentation(video) {
-  if (motionPaused || !visiblePresentations.has(video)) {
+  if (motionSetting.matches || !visiblePresentations.has(video)) {
     video.pause();
     return;
   }
@@ -34,19 +32,4 @@ for (const video of presentations) {
   }
 }
 
-function updatePresentationMotion() {
-  switchMotion.setAttribute('aria-pressed', String(motionPaused));
-  switchMotion.textContent = motionPaused ? 'Prehrať animácie' : 'Pozastaviť animácie';
-  presentations.forEach(playPresentation);
-}
-
-switchMotion.hidden = false;
-switchMotion.addEventListener('click', () => {
-  motionPaused = !motionPaused;
-  updatePresentationMotion();
-});
-motionSetting.addEventListener('change', event => {
-  motionPaused = event.matches;
-  updatePresentationMotion();
-});
-updatePresentationMotion();
+motionSetting.addEventListener('change', () => presentations.forEach(playPresentation));
